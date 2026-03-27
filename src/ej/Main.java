@@ -3,21 +3,34 @@ package ej;
 public class Main {
 	
 	public static void main(String[] args) {
-		int somme = Main.addition(8, 7);
-		System.out.println(somme);
-		affichage("Marty");
+		Main.commenteLaMeteo("");
+		System.out.println(categorieDeFilm("Indiana Jones"));
+	}
+	
+	public static String categorieDeFilm(final String film) {
+		var resultat = switch(film) {
+			case "Star Wars" -> "Science fiction";
+			case "Blanche neige", "La coupe" -> "Disney";
+			case "Indiana Jones" -> {
+				String categorie = "Aventure";
+				yield categorie;
+			}
+			default -> "Inconu";
+ 		};
+ 		return resultat;
 	}
 
-	public static void affiche() {
-		System.out.println("Une fonction en java a été exécutée");
-	}
-	
-	public static int addition(final int entier1, final int entier2) {
-		return entier1 + entier2;
-	}
-	
-	public static void affichage(String texte) {
-		System.out.println("Bonjour "+ texte);
+	public static void commenteLaMeteo(final String meteo) {
+		switch(meteo) {
+		
+			case "soleil" -> System.out.println("Beau temps");
+			
+			case "nuage" -> System.out.println("Couvert");
+			
+			case "pluie" -> System.out.println("Mauvais temps");
+			
+			default -> System.out.println("I don't no");
+		}
 	}
 
 }
